@@ -13,7 +13,7 @@ rsync -avP --rsh="ssh \
     -o TCPKeepAlive=yes" anonsftp@ui.sci.unican.es::bmedina-CONTINENTAL-BENCH/ ./<download_path>/
 ```
 
-`<download_path>` is the directory on your HPC where the data will be stored. It receives the mask, the `train/`
+`<download_path>` is the directory on your HPC where the data will be stored. It receives the mask, the orography, the `train/`
 directory (one subdirectory per experiment with all its training blocks) and the `test/` directory, with one directory per
 block (`<driver>/<period>/`).
 
@@ -26,7 +26,7 @@ The full transfer is about 555 GB:
 | `train/Experiment_C` | 144 GB |
 | `test` | 212 GB |
 
-To transfer a single experiment, list its training directory, the test blocks and the mask. For example, for
+To transfer a single experiment, list its training directory, the test blocks, the mask and the orography. For example, for
 experiment A (about 265 GB):
 
 ```bash
@@ -35,6 +35,7 @@ rsync -avPR --rsh="ssh \
     -o ServerAliveCountMax=10 \
     -o TCPKeepAlive=yes" \
     anonsftp@ui.sci.unican.es::bmedina-CONTINENTAL-BENCH/./mask_EUR-100_ICTP_RegCM5-0_fx.nc \
+    ::bmedina-CONTINENTAL-BENCH/./orog_EUR-12_ICTP_RegCM5-0_fx.nc \
     ::bmedina-CONTINENTAL-BENCH/./train/Experiment_A \
     ::bmedina-CONTINENTAL-BENCH/./test \
     ./<download_path>/

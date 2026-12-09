@@ -69,6 +69,7 @@ historical and scenario years (the split is at 2014/2015).
 ```
 SOURCE_FILES/
 ├── mask_EUR-100_ICTP_RegCM5-0_fx.nc
+├── orog_EUR-12_ICTP_RegCM5-0_fx.nc
 ├── train/
 │   ├── Experiment_A/
 │   │   └── EC-Earth3-Veg/
